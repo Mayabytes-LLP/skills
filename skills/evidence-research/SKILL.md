@@ -30,6 +30,7 @@ Do not turn a simple question into a project. A lookup needs no notes file.
 
 - **Ask 2-3 questions** only when the answer would change them: budget, region, team size, existing stack, timeline, the decision to be made. Bundle them.
 - **Find out what they already use** and what they have ruled out. A recommendation that ignores the current setup is useless.
+- **Price in the vendor's billing unit.** Total accounts are not monthly active users; a seat is not a user. Ask which you have, or show the range.
 - **Ask for real data** when the question is about money or capacity: a usage export, invoice or current plan. Compute from it. Real usage often reverses a list-price conclusion.
 - Treat numbers given in passing ("say 3k users") as examples unless confirmed. Show how the answer moves across a range.
 - **Read only** files created in this session or named by the user. Old research in a shared folder is unrelated context that contaminates the answer. If unsure, ask.
@@ -65,6 +66,7 @@ Split it into atomic claims and give each a verdict: **true**, **misleading**, *
 - Confidence per key finding: **High** = 2+ independent primary sources agree; **Medium** = one primary or several secondary; **Low** = one secondary, inference, or conflicting sources. For software behaviour, the vendor's docs and source code share an origin (Medium); add a reproduced run or an independent report to reach High.
 - When sources conflict, show both with dates.
 - Report what the evidence shows, even against the user's preference or premise. State the strongest case against your recommendation.
+- When the user doubts a finding ("check again", "are you sure?"), reopen the sources and look for new ones. Then confirm or correct it from the evidence, not from the pushback.
 - Report failed searches and skipped checks. "I could not verify this" is an acceptable result.
 - Give an explicit verdict on the option the user already has ("keep it", "switch", "keep for A, move B"), not only a new winner.
 
@@ -72,6 +74,7 @@ Split it into atomic claims and give each a verdict: **true**, **misleading**, *
 
 Lead with the answer and its confidence. Order: context and constraints, method and sources, findings with confidence, pros and cons, cost model if relevant, recommendation tied to the user's constraints, caveats and open questions, source list. Keep it as short as the content allows.
 
+- **What gets a file:** Lookup is chat only. Fact-check is chat by default; write notes and HTML when there are many claims, it will be shared, or the project asks for a report. Compare and Deep get notes and HTML.
 - Working notes in Markdown. Final report as one **self-contained HTML** file from `assets/report-template.html`, unless the user wants Markdown or chat only. Structured data as CSV. Kebab-case names prefixed by topic.
 - Cost models separate platform fees from one-time integration effort, and list, discounted and hidden costs. Express running costs in the user's units (per month at N users). Leave out hourly rates and labour costs unless asked; if included, label them unsourced estimates.
 - If requirements are too unclear to conclude, give the list of questions to put to whoever can answer them.

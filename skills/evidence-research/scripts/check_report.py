@@ -39,10 +39,10 @@ OPENER = urllib.request.build_opener(PublicOnly)
 
 
 def check(url):
-    if not is_public(url):
-        return "MANUAL", "non-public host, not fetched"
-    req = urllib.request.Request(url, headers={"User-Agent": "link-check/1.0"})
     try:
+        if not is_public(url):
+            return "MANUAL", "non-public host, not fetched"
+        req = urllib.request.Request(url, headers={"User-Agent": "link-check/1.0"})
         with OPENER.open(req, timeout=20) as res:
             return "OK", str(res.status)
     except urllib.error.HTTPError as e:
