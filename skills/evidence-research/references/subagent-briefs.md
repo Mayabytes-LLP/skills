@@ -2,11 +2,18 @@
 
 A subagent sees only what you send it. State today's date, the constraints and the return format every time. Do not send private names, emails or client details that the searches do not need.
 
+Split the question into angles that do not overlap and together cover it: for example pricing, features, integrations and user complaints, or one angle per option or region. Run them in parallel.
+
 ## Angle researcher (one per angle)
 
 > Today is <date>. Research this angle only: <angle>. Constraints: <constraints>.
 > Open every page you cite; never cite a search snippet or memory. Prefer primary sources. If a site blocks you, say so and use another source.
-> Return a table: claim | URL | published or updated date | exact quote | primary/secondary/vendor. Then list what you could not find.
+> Use about 10 search and fetch calls, 15 at most. Stop earlier if the questions are answered or nothing new turns up.
+> For each question return:
+> - Takeaway: one or two sentences
+> - Findings: claim | URL | published or updated date | exact quote | primary/secondary/vendor
+> - Inferences: what you concluded that no source states
+> - Gaps: what you could not find, and why
 
 ## Refuter (for high-stakes claims)
 
