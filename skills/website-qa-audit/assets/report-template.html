@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- Report skeleton. Replace {{…}} placeholders; duplicate blocks as needed. Adapt --navy/--blue and fonts to match the client's earlier report.
+     Keep: no author, no generator meta, times in UTC, captions without browser names. Print with scripts/render_pdf.py. -->
+<html lang="en"><head><meta charset="utf-8"><title>{{CLIENT}} — {{DOCUMENT TYPE}} — {{DATE}}</title><style>
+
+@import url('https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap');
+@page { size: A4; margin: 18mm 16mm 18mm 16mm;
+  @top-right { content: "{{CLIENT UPPER}}  /  {{DOCUMENT TYPE UPPER}}"; font: 700 7.5pt Carlito, Calibri, 'Liberation Sans', sans-serif; color:#6b7a90; letter-spacing:.04em; }
+  @bottom-right { content: "CONFIDENTIAL · CLIENT REVIEW  |  " counter(page); font: 7.5pt Carlito, Calibri, 'Liberation Sans', sans-serif; color:#6b7a90; } }
+@page cover { @top-right { content: "{{CLIENT UPPER}}  /  {{DOCUMENT TYPE UPPER}}"; } }
+:root { --navy:#13244a; --blue:#1f4aa8; --mut:#6b7a90; --line:#d5dde9; --pass:#1d7a46; --fail:#b42318; --blk:#9a6700; --grey:#56637a; }
+* { box-sizing:border-box; }
+body { font-family: Carlito, Calibri, 'Liberation Sans', sans-serif; font-size: 9.6pt; line-height:1.42; color:#1b2433; margin:0; }
+h1.sec { font-size:17pt; color:var(--navy); margin:0 0 4mm; break-before: page; } h1.sec .n { margin-right:3mm; }
+h2 { font-size:11.5pt; color:var(--navy); margin:5mm 0 2mm; }
+h3.f { font-size:12pt; color:var(--blue); margin:7mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.2mm; } .lead { color:#2b3648; margin-bottom:4mm; }
+table { width:100%; border-collapse:collapse; margin: 1.5mm 0 4mm; font-size:8.8pt; }
+th { background:var(--blue); color:#fff; text-align:left; font-weight:700; padding:1.6mm 2mm; }
+td { padding:1.5mm 2mm; border-bottom:1px solid var(--line); vertical-align:top; } tr { break-inside: avoid; }
+.meta { font-size:8.3pt; color:var(--blue); margin-bottom:1mm; } .meta b { font-weight:400; color:var(--blue); } .meta span { color:#1b2433; margin-right:4mm; }
+.lbl { font-weight:700; color:var(--blue); font-size:8.4pt; letter-spacing:.02em; margin-right:1.5mm; }
+.fld { margin: 0 0 1.6mm; }
+.st { font-weight:700; padding:0.3mm 2mm; border-radius:2px; color:#fff; font-size:8pt; letter-spacing:.03em; }
+.st.PASS{background:var(--pass)} .st.FAIL{background:var(--fail)} .st.PARTIAL,.st.BLOCKED{background:var(--blk)} .st.DECLINED,.st.PARKED{background:var(--grey)}
+figure { margin: 2mm 0 2mm; text-align:center; break-inside: avoid; } figure img { max-width: 100%; max-height: 95mm; border:1px solid var(--line); }
+figcaption { font-size:7.4pt; font-style:italic; color:var(--mut); margin-top:1mm; }
+.card { border-bottom:1px solid var(--line); padding-bottom:3mm; }
+ol, ul { margin: 0 0 2.5mm; padding-left: 5mm; } li { margin-bottom: .8mm; }
+.cover { page: cover; height: 250mm; padding-top: 38mm; }
+.cover .t { font-size: 34pt; font-weight:700; color:var(--blue); font-family: 'Inter', Carlito, sans-serif; margin:0; }
+.cover .s { font-size: 15pt; font-weight:700; color:var(--navy); margin: 5mm 0 2mm; letter-spacing:.01em; }
+.cover .d { font-size: 9pt; font-weight:700; color:#2b3648; margin-bottom: 14mm; }
+.cover .kv { margin: 0 0 3.5mm; font-size: 9pt; } .cover .kv .lbl { font-size:8pt; }
+.cover .conf { color: var(--mut); font-size: 8.5pt; }
+.toc div { margin: 0 0 3mm; font-size: 10pt; }
+.note { font-size:8.3pt; color:#2b3648; }
+.box { border-left: 3px solid var(--blue); background:#f3f6fb; padding: 2.5mm 3.5mm; margin: 2mm 0 4mm; }
+.avoid { break-inside: avoid; }
+
+.st.PENDING{background:#5b6b86}
+td:first-child{white-space:nowrap}
+</style></head><body>
+<section class="cover">
+<p class="t">{{CLIENT}}</p>
+<p class="s">{{DOCUMENT TYPE UPPER}}</p>
+<p class="d">{{one-line subtitle}}</p>
+<p class="kv"><span class="lbl">CLIENT</span> {{client legal/brand name}}</p>
+<p class="kv"><span class="lbl">WEBSITE</span> {{https://site/}}</p>
+<p class="kv"><span class="lbl">{{ORIGINAL AUDIT / INSPECTION DATE}}</span> {{date}}</p>
+<p class="conf">CONFIDENTIAL — for {{client}} and its authorised development team only.</p>
+</section>
+
+<h1 class="sec">Contents</h1>
+<div class="toc"><div>01  Executive summary</div><div>02  Scope &amp; methodology</div><div>…</div></div>
+
+<h1 class="sec"><span class="n">01</span> Executive summary</h1>
+<h2>What was tested</h2><p>{{…}}</p>
+<h2>Result</h2>
+<table><tr><th>Result</th><th>Count</th><th>Findings</th></tr>
+<tr><td><span class="st PASS">PASS</span></td><td>{{n}}</td><td>{{IDs}}</td></tr>
+<tr><td><span class="st FAIL">FAIL</span></td><td>{{n}}</td><td>{{IDs}}</td></tr></table>
+<div class="box"><b>Important limitations.</b> {{only genuinely pending items}}</div>
+
+<!-- Finding card (repeat) -->
+<div class="card"><h3 class="f">{{ID}}  /  {{original title}}</h3>
+<div class="meta"><b>PRIORITY</b> <span>{{High}}</span><b>EFFORT</b> <span>{{Quick}}</span><b>RESULT</b> <span class="st FAIL">FAIL</span> <span></span><b>OWNER</b> <span>{{Development}}</span></div>
+<div class="meta"><b>PAGE</b> <span>{{url}}</span><b>TESTED AT</b> <span>{{390×844, mobile device emulation}}</span></div>
+<figure><img src="data:image/jpeg;base64,{{…}}" alt="{{what it shows}}"><figcaption>{{URL}}  |  {{viewport}}  |  {{date}} (follow-up)  |  {{what it shows}}</figcaption></figure>
+<p class="fld"><span class="lbl">ORIGINAL ISSUE</span>{{verbatim}}</p>
+<p class="fld"><span class="lbl">DEVELOPER ACCEPTANCE</span>{{verbatim}}</p>
+<p class="fld"><span class="lbl">ACTUAL RESULT</span>{{measured today}}</p>
+<div class="fld avoid"><span class="lbl">REPRODUCE</span><ol><li>{{step}}</li></ol></div>
+<p class="fld"><span class="lbl">RECOMMENDED FIX</span>{{…}}</p>
+<p class="fld"><span class="lbl">NOTE</span>{{…}}</p>
+</div>
+</body></html>

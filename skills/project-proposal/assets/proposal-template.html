@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- Proposal skeleton (same visual system as the website-qa-audit report). Replace {{…}}; duplicate/remove blocks as needed.
+     No generator meta. Dates in UTC or plain calendar dates. Print with scripts/render_pdf.py. -->
+<html lang="en"><head><meta charset="utf-8"><title>{{CLIENT}} — Project Proposal — {{DATE}}</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap');
+@page { size: A4; margin: 18mm 16mm 18mm 16mm;
+  @top-right { content: "{{CLIENT UPPER}}  /  PROJECT PROPOSAL"; font: 700 7.5pt Carlito, Calibri, 'Liberation Sans', sans-serif; color:#6b7a90; letter-spacing:.04em; }
+  @bottom-right { content: "CONFIDENTIAL · PROPOSAL  |  " counter(page); font: 7.5pt Carlito, Calibri, 'Liberation Sans', sans-serif; color:#6b7a90; } }
+@page cover { @top-right { content: "{{CLIENT UPPER}}  /  PROJECT PROPOSAL"; } }
+:root { --navy:#13244a; --blue:#1f4aa8; --mut:#6b7a90; --line:#d5dde9; --ok:#1d7a46; --risk:#b42318; --warn:#9a6700; --grey:#56637a; }
+* { box-sizing:border-box; }
+body { font-family: Carlito, Calibri, 'Liberation Sans', sans-serif; font-size: 9.6pt; line-height:1.42; color:#1b2433; margin:0; }
+h1.sec { font-size:17pt; color:var(--navy); margin:0 0 4mm; break-before: page; } h1.sec .n { margin-right:3mm; }
+h2 { font-size:11.5pt; color:var(--navy); margin:5mm 0 2mm; break-after: avoid; }
+h3.f { font-size:12pt; color:var(--blue); margin:7mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.2mm; } .lead { color:#2b3648; margin-bottom:4mm; }
+table { width:100%; border-collapse:collapse; margin: 1.5mm 0 4mm; font-size:8.8pt; }
+th { background:var(--blue); color:#fff; text-align:left; font-weight:700; padding:1.6mm 2mm; }
+td { padding:1.5mm 2mm; border-bottom:1px solid var(--line); vertical-align:top; } tr { break-inside: avoid; }
+td:first-child { white-space:nowrap; }
+.meta { font-size:8.3pt; color:var(--blue); margin-bottom:1mm; } .meta b { font-weight:400; color:var(--blue); } .meta span { color:#1b2433; margin-right:4mm; }
+.lbl { font-weight:700; color:var(--blue); font-size:8.4pt; letter-spacing:.02em; margin-right:1.5mm; }
+.fld { margin: 0 0 1.6mm; }
+.tag { font-weight:700; padding:0.3mm 2mm; border-radius:2px; color:#fff; font-size:8pt; letter-spacing:.03em; background:var(--grey); }
+.tag.IN{background:var(--ok)} .tag.OUT{background:var(--risk)} .tag.OPT{background:var(--warn)}
+.card { border-bottom:1px solid var(--line); padding-bottom:3mm; break-inside: avoid; }
+ol, ul { margin: 0 0 2.5mm; padding-left: 5mm; } li { margin-bottom: .8mm; }
+.cover { page: cover; height: 250mm; padding-top: 38mm; }
+.cover .t { font-size: 34pt; font-weight:700; color:var(--blue); margin:0; }
+.cover .s { font-size: 15pt; font-weight:700; color:var(--navy); margin: 5mm 0 2mm; letter-spacing:.01em; }
+.cover .d { font-size: 9pt; font-weight:700; color:#2b3648; margin-bottom: 14mm; }
+.cover .kv { margin: 0 0 3.5mm; font-size: 9pt; } .cover .kv .lbl { font-size:8pt; }
+.cover .conf { color: var(--mut); font-size: 8.5pt; }
+.toc div { margin: 0 0 3mm; font-size: 10pt; }
+.box { border-left: 3px solid var(--blue); background:#f3f6fb; padding: 2.5mm 3.5mm; margin: 2mm 0 4mm; break-inside: avoid; }
+.kpis { display:flex; gap:3mm; margin: 2mm 0 4mm; } .kpis div { flex:1; border:1px solid var(--line); padding:2.5mm 3mm; break-inside:avoid; }
+.kpis .v { font-size:16pt; font-weight:700; color:var(--blue); display:block; } .kpis .k { font-size:8pt; color:var(--mut); }
+/* Gantt: one row per phase. --s = start week (0-based), --d = duration in weeks, --w = total weeks. Bars are positioned by percentage. */
+.gantt { margin: 2mm 0 4mm; font-size:8.6pt; } .gantt .row { display:flex; align-items:center; border-bottom:1px solid var(--line); padding:1.2mm 0; break-inside:avoid; }
+.gantt .name { width:42mm; flex:none; font-weight:700; color:var(--navy); } .gantt .track { position:relative; flex:1; height:5mm; background:#f3f6fb; }
+.gantt .bar { position:absolute; top:0; bottom:0; left:calc(var(--s) / var(--w) * 100%); width:calc(var(--d) / var(--w) * 100%); background:var(--blue); color:#fff; font-size:7.4pt; line-height:5mm; padding-left:1.5mm; overflow:hidden; white-space:nowrap; }
+.gantt .bar.alt { background:#5b78c4; } .gantt .scale { display:flex; margin-left:42mm; font-size:7.4pt; color:var(--mut); } .gantt .scale span { flex:1; }
+.ms { color:var(--warn); font-weight:700; }
+.avoid { break-inside: avoid; }
+</style></head><body>
+
+<section class="cover">
+<p class="t">{{CLIENT}}</p>
+<p class="s">PROJECT PROPOSAL</p>
+<p class="d">{{one-line subtitle: what is being built and for whom}}</p>
+<p class="kv"><span class="lbl">CLIENT</span> {{client legal/brand name}}</p>
+<p class="kv"><span class="lbl">PROJECT</span> {{project name}}</p>
+<p class="kv"><span class="lbl">PROPOSAL DATE</span> {{date}}</p>
+<p class="kv"><span class="lbl">VALID UNTIL</span> {{date}}</p>
+<!-- Only if the user supplied it: <p class="kv"><span class="lbl">PREPARED BY</span> {{agency}}</p> -->
+<p class="conf">CONFIDENTIAL — for {{client}} only.</p>
+</section>
+
+<h1 class="sec">Contents</h1>
+<div class="toc"><div>01  Executive summary</div><div>02  Understanding &amp; objectives</div><div>03  Scope of work</div><div>04  Delivery phases</div><div>05  Timeline</div><div>06  Technology stack</div><div>07  Assumptions, dependencies &amp; risks</div><div>08  Investment <i>(only if requested)</i></div><div>09  Acceptance &amp; next steps</div></div>
+
+<h1 class="sec"><span class="n">01</span> Executive summary</h1>
+<p class="lead">{{Lead with the answer: what we propose to build, in how many weeks, with which stack, delivered in N phases.}}</p>
+<div class="kpis"><div><span class="v">{{N}}</span><span class="k">delivery phases</span></div><div><span class="v">{{N weeks}}</span><span class="k">estimated duration</span></div><div><span class="v">{{date}}</span><span class="k">proposed go-live</span></div></div>
+<div class="box"><b>Key assumptions behind these estimates.</b> {{the 2–3 assumptions that would move the timeline most}}</div>
+
+<h1 class="sec"><span class="n">02</span> Understanding &amp; objectives</h1>
+<h2>Background</h2><p>{{what the client does, the problem, source of the brief}}</p>
+<h2>Objectives and success measures</h2>
+<table><tr><th>Objective</th><th>Success measure</th></tr><tr><td>{{…}}</td><td>{{testable measure}}</td></tr></table>
+
+<h1 class="sec"><span class="n">03</span> Scope of work</h1>
+<h2>In scope</h2>
+<table><tr><th>Ref</th><th>Deliverable / feature</th><th>Description</th><th>Phase</th></tr>
+<tr><td>S-01</td><td>{{…}}</td><td>{{…}}</td><td>{{1}}</td></tr></table>
+<h2>Out of scope</h2><ul><li>{{explicit exclusion}}</li></ul>
+<h2>Optional / future</h2><ul><li>{{item}} <span class="tag OPT">OPTIONAL</span></li></ul>
+
+<h1 class="sec"><span class="n">04</span> Delivery phases</h1>
+<!-- Phase card (repeat) -->
+<div class="card"><h3 class="f">Phase {{N}}  /  {{name}}</h3>
+<div class="meta"><b>DURATION</b> <span>{{n weeks}}</span><b>WEEKS</b> <span>{{start–end}}</span><b>MILESTONE</b> <span>{{name}}</span></div>
+<p class="fld"><span class="lbl">OBJECTIVE</span>{{…}}</p>
+<div class="fld avoid"><span class="lbl">ACTIVITIES</span><ul><li>{{…}}</li></ul></div>
+<div class="fld avoid"><span class="lbl">DELIVERABLES</span><ul><li>{{…}}</li></ul></div>
+<p class="fld"><span class="lbl">ACCEPTANCE</span>{{testable exit criterion}}</p>
+<p class="fld"><span class="lbl">CLIENT INPUT NEEDED</span>{{what and by when}}</p>
+</div>
+
+<h1 class="sec"><span class="n">05</span> Timeline</h1>
+<p class="lead">{{one sentence: total duration and the critical path}}</p>
+<div class="gantt" style="--w:{{total weeks}}">
+ <div class="scale"><span>W1</span><span>W2</span><span>…</span></div>
+ <div class="row"><div class="name">1  {{Phase}}</div><div class="track"><div class="bar" style="--s:0;--d:{{2}}">{{2 wk}}</div></div></div>
+</div>
+<table><tr><th>Milestone</th><th>Target week</th><th>Depends on</th></tr><tr><td>{{M1}}</td><td>{{W2}}</td><td>{{client sign-off}}</td></tr></table>
+
+<h1 class="sec"><span class="n">06</span> Technology stack</h1>
+<table><tr><th>Layer</th><th>Proposed</th><th>Why</th><th>Alternative considered</th></tr>
+<tr><td>{{Frontend}}</td><td>{{…}}</td><td>{{reason tied to a requirement}}</td><td>{{…}}</td></tr></table>
+<h2>Hosting, environments and tooling</h2><p>{{…}}</p>
+
+<h1 class="sec"><span class="n">07</span> Assumptions, dependencies &amp; risks</h1>
+<h2>Assumptions</h2><ul><li>{{…}}</li></ul>
+<h2>Client dependencies</h2><table><tr><th>Need</th><th>Needed by</th><th>Impact if late</th></tr><tr><td>{{content / access / approvals}}</td><td>{{W1}}</td><td>{{…}}</td></tr></table>
+<h2>Risks</h2><table><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr><tr><td>{{…}}</td><td>{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr></table>
+
+<!-- 08 Investment: include ONLY if the user supplied fees. Never invent figures or hourly rates. -->
+<h1 class="sec"><span class="n">08</span> Investment</h1>
+<table><tr><th>Item</th><th>Phase</th><th>Fee</th></tr><tr><td>{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr></table>
+<p class="note">{{payment schedule, currency, taxes, validity}}</p>
+
+<h1 class="sec"><span class="n">09</span> Acceptance &amp; next steps</h1>
+<ol><li>{{Confirm scope and stack}}</li><li>{{Provide access / content}}</li><li>{{Kick-off on …}}</li></ol>
+</body></html>
